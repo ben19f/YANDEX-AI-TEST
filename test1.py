@@ -21,8 +21,14 @@ input_str3= str('10\n'
                 '81 31\n'
                 '97 7')
 
-print(input_str1)
+# print(input_str1)
 
 def humidifier(water_in):
     water = 0
     last_time = 0
+
+    lines = water_in.strip().split('\n')
+    return lines
+
+otvet = humidifier(input_str1)
+print(otvet)
