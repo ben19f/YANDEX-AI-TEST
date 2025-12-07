@@ -30,7 +30,7 @@ def humidifier(water_in):
     lines = water_in.strip().split('\n')
 
     add_water_count = int(lines[0])
-    print(add_water_count)
+    # print(add_water_count)
     for i in range(1, add_water_count + 1):
         t_i_data = lines[i].split()
         T_i = int(t_i_data[0])
@@ -48,8 +48,14 @@ def humidifier(water_in):
 
         last_time = T_i
 
-        ostatok = water
-        print(water)
+    ostatok = water
+    return ostatok
 
-otvet = humidifier(input_str1)
-print(otvet)
+otvet1 = humidifier(input_str1)
+print(otvet1)
+
+otvet2 = humidifier(input_str2)
+print(otvet2)
+
+otvet3 = humidifier(input_str3)
+print(otvet3)
