@@ -28,7 +28,28 @@ def humidifier(water_in):
     last_time = 0
 
     lines = water_in.strip().split('\n')
-    return lines
+
+    add_water_count = int(lines[0])
+    print(add_water_count)
+    for i in range(1, add_water_count + 1):
+        t_i_data = lines[i].split()
+        T_i = int(t_i_data[0])
+        V_i = int(t_i_data[1])
+        # print(T_i, V_i)
+        leakage_time = T_i - last_time #сколько времени утекала вода
+
+        #вода текла пока не закончилась или не нальем еще
+        if water > leakage_time:
+            water -= leakage_time
+        else:
+            water = 0
+
+        water += V_i #долил воды
+
+        last_time = T_i
+
+        ostatok = water
+        print(water)
 
 otvet = humidifier(input_str1)
 print(otvet)
